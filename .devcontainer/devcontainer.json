@@ -15,7 +15,7 @@
 		// Mount Git configuration (read-only)
 		"source=${localEnv:HOME}/.gitconfig,target=/home/node/.gitconfig,type=bind,readonly",
 		// Mount SSH keys for Git operations (read-only)
-		"source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind,readonly"
+		"source=${localEnv:HOME}/.ssh,target=/home/node/.ssh,type=bind"
   ],
 
 }
