@@ -24,10 +24,10 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v5
-    - name: Setup Node.js 24.x
+    - name: Setup Node.js 26.x
       uses: actions/setup-node@v4
       with:
-        node-version: 24.x
+        node-version: 26.x
         cache: npm
     - run: npm ci
     - name: Prettier Format Check
