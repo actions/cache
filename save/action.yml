@@ -16,7 +16,7 @@ inputs:
     default: 'false'
     required: false
 runs:
-  using: 'node24'
+  using: 'node26'
   main: '../dist/save-only/index.js'
 branding:
   icon: 'archive'
