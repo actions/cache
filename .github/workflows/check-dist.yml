@@ -19,4 +19,4 @@ jobs:
     name: Check dist/
     uses: actions/reusable-workflows/.github/workflows/check-dist.yml@main
     with:
-      node-version: "26.x"
+      node-version: "26.15.1"
