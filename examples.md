@@ -628,8 +628,10 @@ whenever possible:
   uses: actions/cache@v6
   with:
     path: |
+      ~/.cache/coursier
       ~/.ivy2/cache
-      ~/.sbt
+      ~/.sbt/boot
+      ~/.sbt/launchers
     key: ${{ runner.os }}-sbt-${{ hashFiles('**/build.sbt') }}
 ```
 
