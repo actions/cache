@@ -623,6 +623,14 @@ whenever possible:
 
 ## Scala - SBT
 
+sbt downloads dependencies with [Coursier](https://get-coursier.io/docs/cache), whose cache directory varies by OS.
+
+Locations:
+
+- Ubuntu: `~/.cache/coursier`
+- Windows: `~\AppData\Local\Coursier\Cache`
+- macOS: `~/Library/Caches/Coursier`
+
 ```yaml
 - name: Cache SBT
   uses: actions/cache@v6
@@ -634,6 +642,8 @@ whenever possible:
       ~/.sbt/launchers
     key: ${{ runner.os }}-sbt-${{ hashFiles('**/build.sbt') }}
 ```
+
+Replace `~/.cache/coursier` with the correct `path` if not using Ubuntu.
 
 ## Swift, Objective-C - Carthage
 
