@@ -2,6 +2,7 @@ import * as cache from "@actions/cache";
 import * as core from "@actions/core";
 
 import { RefKey } from "../constants";
+export { isExactKeyMatch } from "./keyMatch";
 
 export function isGhes(): boolean {
     const ghUrl = new URL(
@@ -14,15 +15,6 @@ export function isGhes(): boolean {
     const isLocalHost = hostname.endsWith(".LOCALHOST");
 
     return !isGitHubHost && !isGitHubEnterpriseCloudHost && !isLocalHost;
-}
-
-export function isExactKeyMatch(key: string, cacheKey?: string): boolean {
-    return !!(
-        cacheKey &&
-        cacheKey.localeCompare(key, undefined, {
-            sensitivity: "accent"
-        }) === 0
-    );
 }
 
 export function logWarning(message: string): void {

@@ -94941,7 +94941,16 @@ class NullStateProvider extends StateProviderBase {
     getState = (key) => "";
 }
 
+;// CONCATENATED MODULE: ./src/utils/keyMatch.ts
+function keyMatch_isExactKeyMatch(key, cacheKey) {
+    return !!(cacheKey &&
+        cacheKey.localeCompare(key, undefined, {
+            sensitivity: "accent"
+        }) === 0);
+}
+
 ;// CONCATENATED MODULE: ./src/utils/actionUtils.ts
+
 
 
 
@@ -94952,12 +94961,6 @@ function actionUtils_isGhes() {
     const isGitHubEnterpriseCloudHost = hostname.endsWith(".GHE.COM");
     const isLocalHost = hostname.endsWith(".LOCALHOST");
     return !isGitHubHost && !isGitHubEnterpriseCloudHost && !isLocalHost;
-}
-function actionUtils_isExactKeyMatch(key, cacheKey) {
-    return !!(cacheKey &&
-        cacheKey.localeCompare(key, undefined, {
-            sensitivity: "accent"
-        }) === 0);
 }
 function logWarning(message) {
     const warningPrefix = "[warning]";
@@ -95039,7 +95042,7 @@ async function restoreImpl(stateProvider, earlyExit) {
         }
         // Store the matched cache key in states
         stateProvider.setState(State.CacheMatchedKey, cacheKey);
-        const isExactKeyMatch = actionUtils_isExactKeyMatch(getInput(Inputs.Key, { required: true }), cacheKey);
+        const isExactKeyMatch = keyMatch_isExactKeyMatch(getInput(Inputs.Key, { required: true }), cacheKey);
         setOutput(Outputs.CacheHit, isExactKeyMatch.toString());
         if (lookupOnly) {
             info(`Cache found and can be restored from key: ${cacheKey}`);
